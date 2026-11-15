@@ -17,4 +17,14 @@ public class CustomerMapper {
                 .birthday(customer.getBirthday())
                 .build();
     }
+
+    public static Customer toEntity(CustomerDto customerDto){
+        return Customer.builder()
+                .name(customerDto.name())
+                .surname(customerDto.surname())
+                .email(customerDto.email())
+                .phoneNumber(customerDto.phoneNumber())
+                .birthday(customerDto.birthday())
+                .build();
+    }
 }
