@@ -3,6 +3,7 @@ package pl.mateusz.redosz.backend.model.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Getter
@@ -18,6 +19,7 @@ public class Reservation {
 
     private LocalDateTime startDateTime;
     private LocalDateTime endDateTime;
+    private BigDecimal totalCost;
 
     @ManyToOne
     private Car car;

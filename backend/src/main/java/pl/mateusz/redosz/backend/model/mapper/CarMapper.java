@@ -13,8 +13,8 @@ public class CarMapper {
         return CarDto.builder()
                 .make(car.getMake())
                 .model(car.getModel())
-                .carType(car.getCarType())
-                .cost(car.getCost())
+                .carType(car.getType())
+                .dailyRate(car.getDailyRate())
                 .id(car.getId())
                 .build();
     }

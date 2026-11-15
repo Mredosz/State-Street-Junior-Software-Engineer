@@ -10,5 +10,5 @@ public record CarDto(Long id,
                      String make,
                      String model,
                      CarType carType,
-                     BigDecimal cost) {
+                     BigDecimal dailyRate) {
 }

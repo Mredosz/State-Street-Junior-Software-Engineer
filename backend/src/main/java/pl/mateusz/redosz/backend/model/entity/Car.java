@@ -1,8 +1,7 @@
 package pl.mateusz.redosz.backend.model.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import pl.mateusz.redosz.backend.model.type.CarType;
 
 import java.math.BigDecimal;
@@ -10,6 +9,9 @@ import java.math.BigDecimal;
 @Getter
 @Setter
 @Entity
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Car {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -17,10 +19,10 @@ public class Car {
 
     private String make;
     private String model;
-    private CarType carType;
-    private BigDecimal cost;
+    private CarType type;
+    private BigDecimal dailyRate;
     private Integer year;
-    private Integer millage;
+    private Integer mileage;
 
     @Column(unique = true)
     private String plate;

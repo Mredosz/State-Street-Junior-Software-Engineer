@@ -3,9 +3,13 @@ package pl.mateusz.redosz.backend.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import pl.mateusz.redosz.backend.model.dto.ReservationDto;
+import pl.mateusz.redosz.backend.model.entity.Car;
 import pl.mateusz.redosz.backend.model.mapper.ReservationMapper;
 import pl.mateusz.redosz.backend.repository.CarRepository;
 import pl.mateusz.redosz.backend.repository.ReservationRepository;
+
+import java.math.BigDecimal;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -29,8 +33,21 @@ public class ReservationService {
 
         var customer = customerService.findOrCreate(reservationDto.customer());
 
-        var mappedReservation = ReservationMapper.toEntity(reservationDto, carFromDb, customer);
+        var totalCost = calculateTotalCost(reservationDto, carFromDb);
+
+        var mappedReservation = ReservationMapper.toEntity(reservationDto, carFromDb, customer, totalCost);
 
         reservationRepository.save(mappedReservation);
+    }
+
+    public List<ReservationDto> getAllReservations() {
+        return reservationRepository.findAll().stream()
+                .map(ReservationMapper::toDto)
+                .toList();
+    }
+
+    private BigDecimal calculateTotalCost(ReservationDto reservationDto, Car car) {
+        var daysNumber = reservationDto.endDateTime().compareTo(reservationDto.startDateTime());
+        return car.getDailyRate().multiply(new BigDecimal(daysNumber));
     }
 }
