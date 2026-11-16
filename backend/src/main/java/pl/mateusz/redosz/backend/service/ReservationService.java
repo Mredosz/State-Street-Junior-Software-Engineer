@@ -16,6 +16,8 @@ import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
+import static pl.mateusz.redosz.backend.util.PhoneNumberUtils.getPhoneSuffix;
+
 @Service
 @RequiredArgsConstructor
 public class ReservationService {
@@ -42,6 +44,20 @@ public class ReservationService {
 
     public List<ReservationResponseDto> getAllReservations() {
         return reservationRepository.findAll().stream()
+                .map(ReservationMapper::toDto)
+                .toList();
+    }
+
+    public List<ReservationResponseDto> getReservationsByCustomer(String phoneNumber) {
+        return reservationRepository.findAllByCustomerPhoneNumber(getPhoneSuffix(phoneNumber))
+                .stream()
+                .map(ReservationMapper::toDto)
+                .toList();
+    }
+
+    public List<ReservationResponseDto> getReservationsByDateRange(LocalDate startDate, LocalDate endDate){
+        return reservationRepository.findAllByStartDateLessThanAndEndDateGreaterThan(endDate, startDate)
+                .stream()
                 .map(ReservationMapper::toDto)
                 .toList();
     }

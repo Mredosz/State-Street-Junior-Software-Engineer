@@ -7,6 +7,7 @@ import pl.mateusz.redosz.backend.model.dto.ReservationRequestDto;
 import pl.mateusz.redosz.backend.model.dto.ReservationResponseDto;
 import pl.mateusz.redosz.backend.service.ReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -24,5 +25,18 @@ public class ReservationController {
     @GetMapping
     public ResponseEntity<List<ReservationResponseDto>> getAllReservations(){
         return ResponseEntity.ok(reservationService.getAllReservations());
+    }
+
+    @GetMapping("/customer/{phone}")
+    public ResponseEntity<List<ReservationResponseDto>> getReservationsByCustomer(@PathVariable("phone") String phoneNumber){
+        return ResponseEntity.ok(reservationService.getReservationsByCustomer(phoneNumber));
+    }
+
+    @GetMapping("/date-range")
+    public ResponseEntity<List<ReservationResponseDto>> getReservationsByDateRange(
+            @RequestParam("start") LocalDate startDate,
+            @RequestParam("end") LocalDate endDate
+    ) {
+        return ResponseEntity.ok(reservationService.getReservationsByDateRange(startDate, endDate));
     }
 }

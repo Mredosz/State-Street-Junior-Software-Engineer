@@ -3,6 +3,8 @@ package pl.mateusz.redosz.backend.model.mapper;
 import pl.mateusz.redosz.backend.model.dto.CustomerDto;
 import pl.mateusz.redosz.backend.model.entity.Customer;
 
+import static pl.mateusz.redosz.backend.util.PhoneNumberUtils.getPhoneSuffix;
+
 public class CustomerMapper {
     private CustomerMapper() {
         /* This utility class should not be instantiated */
@@ -23,7 +25,7 @@ public class CustomerMapper {
                 .name(customerDto.name())
                 .surname(customerDto.surname())
                 .email(customerDto.email())
-                .phoneNumber(customerDto.phoneNumber())
+                .phoneNumber(getPhoneSuffix(customerDto.phoneNumber()))
                 .birthday(customerDto.birthday())
                 .build();
     }
