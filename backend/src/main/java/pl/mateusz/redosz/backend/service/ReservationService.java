@@ -51,14 +51,14 @@ public class ReservationService {
                 .toList();
     }
 
-    public List<ReservationResponseDto> getReservationsByCustomer(String phoneNumber) {
+    public List<ReservationResponseDto> getAllReservationsByCustomer(String phoneNumber) {
         return reservationRepository.findAllByCustomerPhoneNumber(getPhoneSuffix(phoneNumber))
                 .stream()
                 .map(ReservationMapper::toDto)
                 .toList();
     }
 
-    public List<ReservationResponseDto> getReservationsByDateRange(LocalDate startDate, LocalDate endDate){
+    public List<ReservationResponseDto> getAllReservationsByDateRange(LocalDate endDate, LocalDate startDate){
         return reservationRepository.findAllByStartDateLessThanAndEndDateGreaterThan(endDate, startDate)
                 .stream()
                 .map(ReservationMapper::toDto)

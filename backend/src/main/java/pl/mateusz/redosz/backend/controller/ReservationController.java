@@ -29,7 +29,7 @@ public class ReservationController {
 
     @GetMapping("/customer/{phone}")
     public ResponseEntity<List<ReservationResponseDto>> getReservationsByCustomer(@PathVariable("phone") String phoneNumber){
-        return ResponseEntity.ok(reservationService.getReservationsByCustomer(phoneNumber));
+        return ResponseEntity.ok(reservationService.getAllReservationsByCustomer(phoneNumber));
     }
 
     @GetMapping("/date-range")
@@ -37,6 +37,6 @@ public class ReservationController {
             @RequestParam("start") LocalDate startDate,
             @RequestParam("end") LocalDate endDate
     ) {
-        return ResponseEntity.ok(reservationService.getReservationsByDateRange(startDate, endDate));
+        return ResponseEntity.ok(reservationService.getAllReservationsByDateRange(endDate, startDate));
     }
 }
