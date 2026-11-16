@@ -2,6 +2,9 @@ package pl.mateusz.redosz.backend.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import pl.mateusz.redosz.backend.exception.CustomerUnderageException;
+import pl.mateusz.redosz.backend.exception.InvalidReservationDateException;
+import pl.mateusz.redosz.backend.exception.NoAvailableCarException;
 import pl.mateusz.redosz.backend.model.dto.CustomerDto;
 import pl.mateusz.redosz.backend.model.dto.ReservationRequestDto;
 import pl.mateusz.redosz.backend.model.dto.ReservationResponseDto;
@@ -80,28 +83,28 @@ public class ReservationService {
             }
         }
 
-        throw new IllegalArgumentException("No available cars of this type");
+        throw new NoAvailableCarException("No available cars of this type");
     }
 
     private void validateCustomerAge(CustomerDto c){
         var isAdult = ChronoUnit.YEARS.between(c.birthday(), LocalDate.now(ZoneId.systemDefault())) >= 18;
 
         if (!isAdult) {
-            throw new IllegalArgumentException("Client must be at least 18 years old");
+            throw new CustomerUnderageException("Client must be at least 18 years old");
         }
     }
 
     private void validateReservationDates(ReservationRequestDto requestDto) {
         if (requestDto.startDate() == null || requestDto.endDate() == null) {
-            throw new IllegalArgumentException("Reservation dates cannot be null");
+            throw new InvalidReservationDateException("Reservation dates cannot be null");
         }
 
         if (!requestDto.endDate().isAfter(requestDto.startDate())) {
-            throw new IllegalArgumentException("End date must be after start date");
+            throw new InvalidReservationDateException("End date must be after start date");
         }
 
         if (requestDto.startDate().isBefore(LocalDate.now(ZoneId.systemDefault()))) {
-            throw new IllegalArgumentException("Start date cannot be in the past");
+            throw new InvalidReservationDateException("Start date cannot be in the past");
         }
     }
 }

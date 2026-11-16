@@ -1,5 +1,7 @@
 package pl.mateusz.redosz.backend.util;
 
+import pl.mateusz.redosz.backend.exception.InvalidPhoneNumberException;
+
 public class PhoneNumberUtils {
     private PhoneNumberUtils() {}
 
@@ -11,7 +13,7 @@ public class PhoneNumberUtils {
         var normalized = normalize(phoneNumber);
 
         if (normalized.length() < 9) {
-            throw new IllegalArgumentException("Invalid phone number");
+            throw new InvalidPhoneNumberException("Invalid phone number");
         }
 
         return normalized.substring(normalized.length() - 9);
