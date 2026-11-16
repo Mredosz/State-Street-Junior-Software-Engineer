@@ -2,13 +2,15 @@ package pl.mateusz.redosz.backend.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import pl.mateusz.redosz.backend.model.dto.ReservationDto;
+import pl.mateusz.redosz.backend.model.dto.ReservationRequestDto;
+import pl.mateusz.redosz.backend.model.dto.ReservationResponseDto;
 import pl.mateusz.redosz.backend.model.entity.Car;
 import pl.mateusz.redosz.backend.model.mapper.ReservationMapper;
 import pl.mateusz.redosz.backend.repository.CarRepository;
 import pl.mateusz.redosz.backend.repository.ReservationRepository;
 
 import java.math.BigDecimal;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 @Service
@@ -18,36 +20,44 @@ public class ReservationService {
     private final CarRepository carRepository;
     private final CustomerService customerService;
 
-    public void makeReservation(ReservationDto reservationDto){
-        var carFromDb = carRepository.findById(reservationDto.carId()).orElseThrow(() -> new IllegalArgumentException("Car not found"));
+    public void makeReservation(ReservationRequestDto reservationRequestDto) {
+        var carsFromDb = carRepository.findAllByType(reservationRequestDto.carType());
 
-        var isCollision = reservationRepository.existsByCarIdAndStartDateTimeLessThanAndEndDateTimeGreaterThan(
-                reservationDto.carId(),
-                reservationDto.endDateTime(),
-                reservationDto.startDateTime()
-        );
+        var availableCar = getAvailableCar(reservationRequestDto, carsFromDb);
 
-        if (isCollision) {
-            throw new IllegalArgumentException("Reservation conflicts with an existing reservation");
-        }
+        var customer = customerService.findOrCreate(reservationRequestDto.customer());
 
-        var customer = customerService.findOrCreate(reservationDto.customer());
+        var totalCost = calculateTotalCost(reservationRequestDto, availableCar);
 
-        var totalCost = calculateTotalCost(reservationDto, carFromDb);
-
-        var mappedReservation = ReservationMapper.toEntity(reservationDto, carFromDb, customer, totalCost);
+        var mappedReservation = ReservationMapper.toEntity(reservationRequestDto, availableCar, customer, totalCost);
 
         reservationRepository.save(mappedReservation);
     }
 
-    public List<ReservationDto> getAllReservations() {
+    public List<ReservationResponseDto> getAllReservations() {
         return reservationRepository.findAll().stream()
                 .map(ReservationMapper::toDto)
                 .toList();
     }
 
-    private BigDecimal calculateTotalCost(ReservationDto reservationDto, Car car) {
-        var daysNumber = reservationDto.endDateTime().compareTo(reservationDto.startDateTime());
+    private BigDecimal calculateTotalCost(ReservationRequestDto reservationRequestDto, Car car) {
+        var daysNumber = ChronoUnit.DAYS.between(reservationRequestDto.startDate(), reservationRequestDto.endDate());
         return car.getDailyRate().multiply(new BigDecimal(daysNumber));
+    }
+
+    private Car getAvailableCar(ReservationRequestDto reservationRequestDto, List<Car> cars) {
+        for (var car : cars) {
+            var isCollision = reservationRepository.existsByCarIdAndStartDateLessThanAndEndDateGreaterThan(
+                    car.getId(),
+                    reservationRequestDto.endDate(),
+                    reservationRequestDto.startDate()
+            );
+
+            if (!isCollision) {
+                return car;
+            }
+        }
+
+        throw new IllegalArgumentException("No available cars of this type");
     }
 }

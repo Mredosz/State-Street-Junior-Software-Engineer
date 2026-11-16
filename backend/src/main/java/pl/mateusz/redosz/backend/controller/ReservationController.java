@@ -3,7 +3,8 @@ package pl.mateusz.redosz.backend.controller;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import pl.mateusz.redosz.backend.model.dto.ReservationDto;
+import pl.mateusz.redosz.backend.model.dto.ReservationRequestDto;
+import pl.mateusz.redosz.backend.model.dto.ReservationResponseDto;
 import pl.mateusz.redosz.backend.service.ReservationService;
 
 import java.util.List;
@@ -15,13 +16,13 @@ public class ReservationController {
     private final ReservationService reservationService;
 
     @PostMapping
-    public ResponseEntity<Void> makeReservation(@RequestBody ReservationDto reservationDto){
-        reservationService.makeReservation(reservationDto);
+    public ResponseEntity<Void> makeReservation(@RequestBody ReservationRequestDto reservationRequestDto){
+        reservationService.makeReservation(reservationRequestDto);
         return ResponseEntity.ok().build();
     }
 
     @GetMapping
-    public ResponseEntity<List<ReservationDto>> getAllReservations(){
+    public ResponseEntity<List<ReservationResponseDto>> getAllReservations(){
         return ResponseEntity.ok(reservationService.getAllReservations());
     }
 }

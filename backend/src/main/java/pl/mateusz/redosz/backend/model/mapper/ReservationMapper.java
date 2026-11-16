@@ -1,6 +1,7 @@
 package pl.mateusz.redosz.backend.model.mapper;
 
-import pl.mateusz.redosz.backend.model.dto.ReservationDto;
+import pl.mateusz.redosz.backend.model.dto.ReservationRequestDto;
+import pl.mateusz.redosz.backend.model.dto.ReservationResponseDto;
 import pl.mateusz.redosz.backend.model.entity.Car;
 import pl.mateusz.redosz.backend.model.entity.Customer;
 import pl.mateusz.redosz.backend.model.entity.Reservation;
@@ -12,20 +13,21 @@ public class ReservationMapper {
         /* This utility class should not be instantiated */
     }
 
-    public static ReservationDto toDto(Reservation reservation){
-        return ReservationDto.builder()
-                .carId(reservation.getCar().getId())
+    public static ReservationResponseDto toDto(Reservation reservation){
+        return ReservationResponseDto.builder()
+                .id(reservation.getId())
+                .carDto(CarMapper.toDto(reservation.getCar()))
                 .customer(CustomerMapper.toDto(reservation.getCustomer()))
-                .startDateTime(reservation.getStartDateTime())
-                .endDateTime(reservation.getEndDateTime())
+                .startDate(reservation.getStartDate())
+                .endDate(reservation.getEndDate())
                 .totalCost(reservation.getTotalCost())
                 .build();
     }
 
-    public static Reservation toEntity(ReservationDto reservationDto, Car car, Customer customer, BigDecimal totalCost){
+    public static Reservation toEntity(ReservationRequestDto reservationRequestDto, Car car, Customer customer, BigDecimal totalCost){
         return Reservation.builder()
-                .startDateTime(reservationDto.startDateTime())
-                .endDateTime(reservationDto.endDateTime())
+                .startDate(reservationRequestDto.startDate())
+                .endDate(reservationRequestDto.endDate())
                 .car(car)
                 .customer(customer)
                 .totalCost(totalCost)
