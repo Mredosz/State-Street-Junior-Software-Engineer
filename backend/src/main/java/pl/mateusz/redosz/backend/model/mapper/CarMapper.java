@@ -16,6 +16,7 @@ public class CarMapper {
                 .carType(car.getType())
                 .dailyRate(car.getDailyRate())
                 .id(car.getId())
+                .img(car.getImg())
                 .build();
     }
 }

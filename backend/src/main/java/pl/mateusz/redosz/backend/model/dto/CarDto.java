@@ -9,6 +9,7 @@ import java.math.BigDecimal;
 public record CarDto(Long id,
                      String make,
                      String model,
+                     String img,
                      CarType carType,
                      BigDecimal dailyRate) {
 }

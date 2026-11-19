@@ -20,6 +20,7 @@ public class Car {
     private String make;
     private String model;
     private CarType type;
+    private String img;
     private BigDecimal dailyRate;
     private Integer year;
     private Integer mileage;

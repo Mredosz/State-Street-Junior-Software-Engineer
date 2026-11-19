@@ -1,12 +1,13 @@
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
-import CarsPage from "./pages/CarsPage.tsx";
+import { RouterProvider } from "react-router";
+import { router } from "./router/router.tsx";
 
 const queryClient = new QueryClient();
 
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <CarsPage />
+      <RouterProvider router={router} />
     </QueryClientProvider>
   );
 }
