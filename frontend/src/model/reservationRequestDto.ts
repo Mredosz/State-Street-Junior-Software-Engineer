@@ -6,5 +6,4 @@ export interface ReservationRequestDto {
   customer: CustomerDto;
   startDate: string;
   endDate: string;
-  totalCost: number;
 }
