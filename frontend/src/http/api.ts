@@ -22,7 +22,7 @@ export async function apiRequest<T>(
     throw new Error(error?.message || `HTTP Error: ${response.status}`);
   }
 
-  if (response.status === 204) {
+  if (response.status === 204 || method === "POST") {
     return undefined as T;
   }
 

@@ -24,6 +24,6 @@ export function getReservationsByDateRange(
 ): Promise<ReservationResponseDto[]> {
   return apiRequest(
     "GET",
-    `/reservations/date-range?start=${startDate}&end="${endDate}`,
+    `/reservations/date-range?start=${startDate}&end=${endDate}`,
   );
 }

@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Navigate } from "react-router";
 import CarsPage from "../pages/CarsPage.tsx";
 import ReservationPage from "../pages/ReservationPage.tsx";
 import ReservationFormPage from "../pages/ReservationFormPage.tsx";
@@ -9,6 +9,10 @@ export const router = createBrowserRouter([
     path: "/",
     element: <Layout />,
     children: [
+      {
+        index: true,
+        element: <Navigate to="/cars" replace />,
+      },
       {
         path: "/cars",
         element: <CarsPage />,
