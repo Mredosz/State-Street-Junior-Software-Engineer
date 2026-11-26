@@ -18,8 +18,8 @@ export async function apiRequest<T>(
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => null);
-    throw new Error(error?.message || `HTTP Error: ${response.status}`);
+    const error = await response.text();
+    throw new Error(error || `HTTP Error: ${response.status}`);
   }
 
   if (response.status === 204 || method === "POST") {

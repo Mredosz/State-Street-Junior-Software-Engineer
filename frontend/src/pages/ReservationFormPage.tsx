@@ -32,7 +32,7 @@ export default function ReservationFormPage() {
     customer: initialCustomer,
   });
 
-  const reservationMutation = useMutation({
+  const { error, isSuccess, isError, isPending, mutate } = useMutation({
     mutationFn: (request: ReservationRequestDto) => makeReservation(request),
     onSuccess: () => {
       setFormData({
@@ -58,7 +58,7 @@ export default function ReservationFormPage() {
       customer: formData.customer,
     };
 
-    reservationMutation.mutate(request);
+    mutate(request);
   };
 
   const updateField = (field: keyof typeof formData, value: string) => {
@@ -114,33 +114,29 @@ export default function ReservationFormPage() {
           onCustomerChange={updateCustomer}
         />
 
-        {reservationMutation.isSuccess && (
+        {isSuccess && (
           <div className="rounded-lg bg-green-50 p-4 text-sm text-green-700">
             Reservation created successfully!
           </div>
         )}
 
-        {reservationMutation.isError && (
+        {isError && (
           <div className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
-            {reservationMutation.error
-              ? reservationMutation.error.message
-              : "Failed to create reservation."}
+            {error ? error.message : "Failed to create reservation."}
           </div>
         )}
 
         <button
           type="submit"
           disabled={
-            reservationMutation.isPending ||
+            isPending ||
             !formData.startDate ||
             !formData.endDate ||
             formData.endDate <= formData.startDate
           }
           className="w-full rounded-lg hover:cursor-pointer bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {reservationMutation.isPending
-            ? "Creating reservation..."
-            : "Create reservation"}
+          {isPending ? "Creating reservation..." : "Create reservation"}
         </button>
       </form>
     </main>
